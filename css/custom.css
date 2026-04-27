@@ -1,1 +1,205 @@
-/* your styles go here */
+/* ============================================
+   CUSTOM STYLES — Amrit Raj Portfolio
+   ============================================ */
+
+/* ── Stats Bar ── */
+.stats-bar {
+  background: #fff;
+  border-radius: 8px;
+  margin: 28px 0 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+  overflow: hidden;
+}
+.stat-box {
+  text-align: center;
+  padding: 22px 10px;
+  border-right: 1px solid #f0f0f0;
+}
+.stat-box:last-child { border-right: none; }
+.stat-number {
+  display: block;
+  font-size: 2.4em;
+  font-weight: 700;
+  color: #4fbfa8;
+  line-height: 1.1;
+}
+.stat-label {
+  font-size: 11px;
+  color: #999;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-top: 4px;
+  display: block;
+}
+
+/* ── Skill Chips ── */
+.skill-chip {
+  display: inline-block;
+  background: #4fbfa8;
+  color: #fff;
+  border-radius: 20px;
+  padding: 4px 13px;
+  font-size: 12px;
+  font-weight: 600;
+  margin: 3px 2px;
+  letter-spacing: 0.2px;
+}
+.skill-chips { margin-top: 12px; }
+
+/* ── Experience Timeline ── */
+#experience .section-title-wrap { margin-bottom: 30px; }
+
+.timeline {
+  position: relative;
+  padding: 10px 0;
+  list-style: none;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  background: #e8e8e8;
+}
+.tl-item {
+  position: relative;
+  margin-bottom: 40px;
+}
+.tl-item::after { content: ''; display: table; clear: both; }
+
+.tl-badge {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  width: 46px; height: 46px;
+  margin-left: -23px;
+  border-radius: 50%;
+  background: #4fbfa8;
+  color: #fff;
+  text-align: center;
+  line-height: 46px;
+  font-size: 17px;
+  z-index: 10;
+  box-shadow: 0 2px 6px rgba(79,191,168,0.35);
+}
+.tl-panel {
+  width: 45%;
+  float: left;
+  background: #fff;
+  border: 1px solid #e8e8e8;
+  border-radius: 6px;
+  padding: 18px 20px;
+  position: relative;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+.tl-panel::after {
+  content: ' ';
+  position: absolute;
+  top: 24px; right: -9px;
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
+  border-left: 9px solid #e8e8e8;
+}
+.tl-item.tl-right .tl-panel {
+  float: right;
+}
+.tl-item.tl-right .tl-panel::after {
+  left: -9px; right: auto;
+  border-left: none;
+  border-right: 9px solid #e8e8e8;
+}
+
+.tl-company {
+  font-size: 13px;
+  font-weight: 700;
+  color: #4fbfa8;
+  margin: 0 0 2px;
+}
+.tl-company a { color: #4fbfa8; text-decoration: none; }
+.tl-company a:hover { text-decoration: underline; }
+.tl-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #2c3e50;
+  margin: 0 0 4px;
+}
+.tl-date {
+  font-size: 11px;
+  color: #aaa;
+  font-style: italic;
+  margin-bottom: 10px;
+}
+.tl-body ul {
+  padding-left: 16px;
+  margin: 0;
+}
+.tl-body ul li {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #555;
+  margin-bottom: 5px;
+}
+
+/* Responsive timeline */
+@media (max-width: 767px) {
+  .timeline::before { left: 22px; }
+  .tl-badge { left: 22px; margin-left: -23px; }
+  .tl-panel,
+  .tl-item.tl-right .tl-panel {
+    width: calc(100% - 58px);
+    float: right;
+    margin-left: 0;
+  }
+  .tl-panel::after,
+  .tl-item.tl-right .tl-panel::after { display: none; }
+}
+
+/* ── Achievements ── */
+.achievement-card {
+  background: #fff;
+  border: 1px solid #e8e8e8;
+  border-radius: 8px;
+  padding: 20px 18px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  transition: box-shadow 0.2s;
+}
+.achievement-card:hover { box-shadow: 0 4px 16px rgba(79,191,168,0.15); }
+.ach-rank {
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+}
+.ach-rank.gold   { background: #fff8e1; color: #b8860b; }
+.ach-rank.silver { background: #f0f0f0; color: #555; }
+.ach-rank.bronze { background: #fef3e2; color: #a0522d; }
+.ach-title { font-size: 15px; font-weight: 700; color: #2c3e50; margin: 6px 0 4px; }
+.ach-desc  { font-size: 13px; color: #777; margin: 0; }
+
+/* ── Creative / Beyond the Code ── */
+.creative-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 8px;
+  padding: 18px 20px;
+  margin-bottom: 20px;
+}
+.cc-icon {
+  font-size: 26px;
+  color: #fff;
+  min-width: 36px;
+  margin-top: 2px;
+}
+.cc-body h4 { font-size: 15px; font-weight: 700; color: #fff; margin: 0 0 4px; }
+.cc-body p  { font-size: 13px; color: rgba(255,255,255,0.8); margin: 0; }
+
+/* ── About photo circle ── */
+.image.img-circle { object-fit: cover; width: 200px; height: 200px; }

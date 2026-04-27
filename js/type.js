@@ -9,15 +9,16 @@ var opts = {
   postfix: ''
 };
 malarkey(elem, opts).type('Amrit.').pause(700).delete(100)
-  .type(' a ETL Developer.').pause(700).delete(100)
-  .type(' a Data Warehousing Specialist.').pause(700).delete(100)
-  .type(' a Coder/Programmer.').pause(700).delete(100)
+  .type(' a Senior Backend Engineer.').pause(700).delete(100)
+  .type(' a Ruby on Rails Expert.').pause(700).delete(100)
+  .type(' a Distributed Systems Builder.').pause(700).delete(100)
+  .type(' a FinTech Engineer.').pause(700).delete(100)
   .type(' a Sports Fanatic.').pause(700).delete(100)
   .type(' a Foody.').pause(700).delete(100)
   .type(' Witty :)').pause(700).delete(100)
   .type(' a Traveler.').pause(700).delete(100)
   .type(' Competitive.').pause(700).delete(100)
-  
+
   .type(' Amrit Raj. ');
 
-malarkey(elem2, opts).pause(21000).type(' and I love building things with Code. ');
+malarkey(elem2, opts).pause(21000).type(' and I love building things that scale. ');

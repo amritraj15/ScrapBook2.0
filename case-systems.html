@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case Study: Race Conditions — Amrit Raj</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:#0d0f12; --paper:#f5f2ed; --accent:#c8460a;
+    --accent2:#1a3a5c; --muted:#8a8278; --rule:#d8d3cc;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--paper); color:var(--ink); font-family:'DM Mono',monospace; }
+
+  .topbar { border-bottom:1px solid var(--rule); padding:16px 32px; display:flex; justify-content:space-between; align-items:center; }
+  .back { font-size:11px; color:var(--muted); text-decoration:none; letter-spacing:0.1em; text-transform:uppercase; }
+  .back:hover { color:var(--accent); }
+  .topbar-tag { font-size:10px; color:var(--muted); letter-spacing:0.15em; text-transform:uppercase; }
+
+  .hero { background:#1a0a04; color:#f5f0ea; padding:80px 32px; }
+  .hero-inner { max-width:860px; margin:0 auto; }
+  .hero-tag { font-size:10px; letter-spacing:0.25em; text-transform:uppercase; color:var(--accent); margin-bottom:20px; }
+  .hero-title { font-family:'Playfair Display',serif; font-size:clamp(28px,5vw,54px); font-weight:900; line-height:1.05; letter-spacing:-0.02em; margin-bottom:28px; }
+  .hero-metrics { display:flex; gap:48px; flex-wrap:wrap; }
+  .hm-num { font-family:'Playfair Display',serif; font-size:36px; font-weight:700; color:var(--accent); }
+  .hm-label { font-size:10px; color:#aaa; letter-spacing:0.1em; text-transform:uppercase; margin-top:2px; }
+
+  .body { max-width:860px; margin:0 auto; padding:64px 32px 120px; }
+  h2 { font-family:'Playfair Display',serif; font-size:22px; font-weight:700; margin:48px 0 16px; border-bottom:1px solid var(--rule); padding-bottom:10px; }
+  h2:first-child { margin-top:0; }
+  h3 { font-size:13px; font-weight:600; color:var(--accent); margin:28px 0 10px; letter-spacing:0.05em; text-transform:uppercase; font-size:11px; }
+  p { font-size:13px; line-height:1.9; color:#3a3630; margin-bottom:14px; }
+  strong { color:var(--ink); font-weight:500; }
+
+  .bug-card {
+    border:1px solid var(--rule); margin:32px 0; border-radius:4px; overflow:hidden;
+  }
+  .bug-header { background:var(--ink); color:var(--paper); padding:18px 24px; display:flex; justify-content:space-between; align-items:center; }
+  .bug-title { font-family:'Playfair Display',serif; font-size:16px; font-weight:700; }
+  .bug-badge { font-size:9px; padding:3px 8px; border-radius:2px; letter-spacing:0.1em; text-transform:uppercase; background:var(--accent); }
+  .bug-body { padding:24px; }
+  .bug-row { display:grid; grid-template-columns:80px 1fr; gap:12px; margin-bottom:14px; font-size:12px; }
+  .bug-label { font-size:9px; letter-spacing:0.15em; text-transform:uppercase; color:var(--muted); padding-top:2px; }
+  .bug-content { color:#3a3630; line-height:1.7; }
+  .bug-fix { background:#f0f5ff; border-left:3px solid var(--accent2); padding:14px 18px; margin-top:8px; font-size:12px; color:#2a3650; line-height:1.7; }
+  .bug-fix strong { color:var(--accent2); }
+
+  .outcome-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; margin:32px 0; }
+  .outcome-cell { background:#1a0a04; color:#f5f0ea; padding:24px 20px; }
+  .oc-num { font-family:'Playfair Display',serif; font-size:28px; font-weight:700; color:var(--accent); }
+  .oc-label { font-size:10px; color:#aaa; letter-spacing:0.08em; text-transform:uppercase; margin-top:4px; }
+
+  .principle-box { background:#fff; border:1px solid var(--rule); padding:28px; margin:32px 0; }
+  .principle-label { font-size:9px; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); margin-bottom:16px; }
+  .principle { display:flex; gap:16px; margin-bottom:12px; font-size:12px; line-height:1.7; color:#444; }
+  .principle-num { font-family:'Playfair Display',serif; font-size:18px; color:var(--rule); flex-shrink:0; }
+
+  .footer { border-top:1px solid var(--rule); padding:24px 32px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+  .footer-note { font-size:10px; color:var(--muted); }
+  .footer-links { display:flex; gap:20px; }
+  .footer-links a { font-size:10px; color:var(--muted); text-decoration:none; text-transform:uppercase; letter-spacing:0.1em; }
+  .footer-links a:hover { color:var(--accent); }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a class="back" href="portfolio.html">← Portfolio</a>
+  <span class="topbar-tag">Case Study 03 · Distributed Systems</span>
+</div>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Case Study 03 — Distributed Systems · Kuvera by CRED</div>
+    <div class="hero-title">Fixing the Race Conditions<br>That Were Costing<br>Real Money</div>
+    <div class="hero-metrics">
+      <div class="hm"><div class="hm-num">0</div><div class="hm-label">Incidents after each fix</div></div>
+      <div class="hm"><div class="hm-num">10M+</div><div class="hm-label">Users protected</div></div>
+      <div class="hm"><div class="hm-num">3</div><div class="hm-label">Concurrency bugs fixed</div></div>
+      <div class="hm"><div class="hm-num">0</div><div class="hm-label">Downtime during fixes</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="body">
+
+  <h2>The Context</h2>
+  <p>At the scale of millions of investors and hundreds of background processes running simultaneously, concurrency bugs are inevitable. They are also among the hardest to diagnose — they often appear as intermittent incidents, disappear when you add logging, and require understanding the exact sequence of events across multiple processes to reproduce.</p>
+  <p>Over two years I identified and fixed three separate concurrency problems on the platform. Each one had been causing real harm — a system outage blocking all orders, data records written incorrectly, and duplicate notifications alarming investors. What follows is how each was diagnosed and fixed.</p>
+
+  <h2>The Three Bugs</h2>
+
+  <div class="bug-card">
+    <div class="bug-header">
+      <div class="bug-title">Bug 1 — The Exchange Account Lock-Out</div>
+      <div class="bug-badge">Severity: Critical</div>
+    </div>
+    <div class="bug-body">
+      <div class="bug-row">
+        <div class="bug-label">Symptom</div>
+        <div class="bug-content">All investment orders failing platform-wide, requiring a manual admin intervention to restore. Happening 2–3 times per week.</div>
+      </div>
+      <div class="bug-row">
+        <div class="bug-label">Root cause</div>
+        <div class="bug-content">The exchange connection uses a session that expires. When it expires, the server returns a 401 error. <strong>100+ background workers</strong>, all processing orders, received this 401 simultaneously and all tried to refresh the session at the same time. Each refresh attempt looked like a failed login, and after a threshold number of failed attempts the exchange automatically locked the account.</div>
+      </div>
+      <div class="bug-fix">
+        <strong>Fix:</strong> Distributed lock with a 20-second expiry. When a worker sees a 401, it tries to acquire the lock first. The first worker to acquire it refreshes the session and releases the lock. All other workers see the lock is taken and simply wait, then retry with the already-refreshed session. One refresh, not 100. <strong>Zero lock-out incidents since deployment.</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="bug-card">
+    <div class="bug-header">
+      <div class="bug-title">Bug 2 — The Duplicate Bank Account Record</div>
+      <div class="bug-badge">Severity: High</div>
+    </div>
+    <div class="bug-body">
+      <div class="bug-row">
+        <div class="bug-label">Symptom</div>
+        <div class="bug-content">Investors occasionally had more than the allowed number of bank accounts on their profile. Appeared intermittently and was hard to reproduce.</div>
+      </div>
+      <div class="bug-row">
+        <div class="bug-label">Root cause</div>
+        <div class="bug-content">Two API requests from the same investor (double-tap on mobile, network retry) arrived within milliseconds. Both checked "does this investor have fewer than 5 accounts?" and both got the answer "yes" — because neither had written yet. Both then wrote a new record. The check-then-act sequence was not atomic.</div>
+      </div>
+      <div class="bug-fix">
+        <strong>Fix:</strong> Database-level row lock on the investor's profile record before the check. The first request locks, checks, writes, and unlocks. The second request waits for the lock, then checks again with fresh data and correctly sees the limit has been reached. <strong>Zero limit violations since deployment.</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="bug-card">
+    <div class="bug-header">
+      <div class="bug-title">Bug 3 — The Duplicate Push Notification</div>
+      <div class="bug-badge">Severity: Medium</div>
+    </div>
+    <div class="bug-body">
+      <div class="bug-row">
+        <div class="bug-label">Symptom</div>
+        <div class="bug-content">Investors received 2–3 push notifications for the same event — typically order completion. Support tickets spiked after market close when orders settled in batches.</div>
+      </div>
+      <div class="bug-row">
+        <div class="bug-label">Root cause</div>
+        <div class="bug-content">When multiple orders in the same investment cart complete simultaneously, multiple background workers call the "cart complete" notification trigger at the same time. Each worker independently decided the notification should fire.</div>
+      </div>
+      <div class="bug-fix">
+        <strong>Fix:</strong> Two-layer guard. Layer 1: database atomic update — update the cart status from "processing" to "completed" where status is still "processing". Only one worker wins this race; others see zero rows updated and stop. Layer 2: cache lock on the notification key with a 24-hour expiry — a second winner from layer 1 (edge case under high load) still cannot fire the notification twice. <strong>Zero duplicate notifications in production post-fix.</strong>
+      </div>
+    </div>
+  </div>
+
+  <h2>Outcomes</h2>
+  <div class="outcome-grid">
+    <div class="outcome-cell"><div class="oc-num">0</div><div class="oc-label">Exchange lock-outs post-fix</div></div>
+    <div class="outcome-cell"><div class="oc-num">0</div><div class="oc-label">Data integrity violations</div></div>
+    <div class="outcome-cell"><div class="oc-num">0</div><div class="oc-label">Duplicate notifications</div></div>
+    <div class="outcome-cell"><div class="oc-num">20+</div><div class="oc-label">Zero-downtime DB changes</div></div>
+    <div class="outcome-cell"><div class="oc-num">10M+</div><div class="oc-label">Users protected</div></div>
+    <div class="outcome-cell"><div class="oc-num">0</div><div class="oc-label">Downtime for any fix</div></div>
+  </div>
+
+  <h2>The Principles That Guided Each Fix</h2>
+  <div class="principle-box">
+    <div class="principle-label">Design principles applied</div>
+    <div class="principle">
+      <div class="principle-num">1</div>
+      <div><strong>Atomicity over application logic.</strong> Any check-then-act that matters must be atomic at the database level. Application-level guards can race. Database-level locks cannot.</div>
+    </div>
+    <div class="principle">
+      <div class="principle-num">2</div>
+      <div><strong>Defence in depth for high-value events.</strong> For anything with financial or user-facing consequences, one guard is not enough. The notification system uses both a database lock and a cache lock — because in a distributed system, you assume both will be needed eventually.</div>
+    </div>
+    <div class="principle">
+      <div class="principle-num">3</div>
+      <div><strong>Lock scope matters.</strong> The session refresh lock holds for 20 seconds — long enough for the refresh, short enough to not block legitimate retries. The notification lock holds for 24 hours — matching the business window within which a duplicate would matter. Lock duration is a business decision, not a technical default.</div>
+    </div>
+    <div class="principle">
+      <div class="principle-num">4</div>
+      <div><strong>All fixes were zero-downtime.</strong> Every change was deployed without taking the system offline, using database migrations with no table locks, feature flags for gradual rollout, and backward-compatible lock semantics.</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div class="footer-note">Amrit Raj · amritraj1015@gmail.com</div>
+  <div class="footer-links">
+    <a href="case-comms.html">← Previous</a>
+    <a href="portfolio.html">Portfolio home</a>
+  </div>
+</div>
+
+</body>
+</html>

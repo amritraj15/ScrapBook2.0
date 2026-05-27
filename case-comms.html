@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case Study: AI-Assisted Comms — Amrit Raj</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:#0d0f12; --paper:#f5f2ed; --accent:#c8460a;
+    --accent2:#1a3a5c; --muted:#8a8278; --rule:#d8d3cc;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--paper); color:var(--ink); font-family:'DM Mono',monospace; }
+
+  .topbar { border-bottom:1px solid var(--rule); padding:16px 32px; display:flex; justify-content:space-between; align-items:center; }
+  .back { font-size:11px; color:var(--muted); text-decoration:none; letter-spacing:0.1em; text-transform:uppercase; }
+  .back:hover { color:var(--accent); }
+  .topbar-tag { font-size:10px; color:var(--muted); letter-spacing:0.15em; text-transform:uppercase; }
+
+  .hero { background:var(--accent2); color:#f0f5ff; padding:80px 32px; }
+  .hero-inner { max-width:860px; margin:0 auto; }
+  .hero-tag { font-size:10px; letter-spacing:0.25em; text-transform:uppercase; color:#7aaee0; margin-bottom:20px; }
+  .hero-title { font-family:'Playfair Display',serif; font-size:clamp(28px,5vw,54px); font-weight:900; line-height:1.05; letter-spacing:-0.02em; margin-bottom:28px; }
+  .hero-metrics { display:flex; gap:48px; flex-wrap:wrap; }
+  .hm-num { font-family:'Playfair Display',serif; font-size:36px; font-weight:700; color:#7aaee0; }
+  .hm-label { font-size:10px; color:#aac; letter-spacing:0.1em; text-transform:uppercase; margin-top:2px; }
+
+  .body { max-width:860px; margin:0 auto; padding:64px 32px 120px; }
+  h2 { font-family:'Playfair Display',serif; font-size:22px; font-weight:700; margin:48px 0 16px; border-bottom:1px solid var(--rule); padding-bottom:10px; }
+  h2:first-child { margin-top:0; }
+  p { font-size:13px; line-height:1.9; color:#3a3630; margin-bottom:14px; }
+  strong { color:var(--ink); font-weight:500; }
+
+  .callout { border-left:3px solid var(--accent2); padding:20px 24px; background:#f0f5ff; margin:24px 0; }
+  .callout-label { font-size:9px; letter-spacing:0.2em; text-transform:uppercase; color:var(--accent2); margin-bottom:8px; }
+
+  .pipeline {
+    display:flex; flex-direction:column; gap:2px; margin:32px 0;
+    border:1px solid var(--rule); border-radius:4px; overflow:hidden;
+  }
+  .p-row {
+    display:grid; grid-template-columns:120px 1fr;
+    background:#fff;
+  }
+  .p-row:nth-child(even) { background:#f9f9f7; }
+  .p-stage {
+    padding:14px 16px; font-size:10px; letter-spacing:0.1em; text-transform:uppercase;
+    border-right:1px solid var(--rule); color:var(--accent); font-weight:500;
+    display:flex; align-items:center;
+  }
+  .p-desc { padding:14px 20px; font-size:12px; color:#444; line-height:1.6; display:flex; align-items:center; }
+
+  .who-does-what {
+    display:grid; grid-template-columns:1fr 1fr; gap:2px; margin:32px 0;
+  }
+  .wdw-cell { padding:24px 20px; }
+  .wdw-ai { background:var(--accent2); color:#f0f5ff; }
+  .wdw-human { background:var(--ink); color:#f0f5ff; }
+  .wdw-label { font-size:9px; letter-spacing:0.2em; text-transform:uppercase; margin-bottom:12px; }
+  .wdw-ai .wdw-label { color:#7aaee0; }
+  .wdw-human .wdw-label { color:var(--accent); }
+  .wdw-item { font-size:12px; line-height:1.8; opacity:0.85; }
+  .wdw-item::before { content:'→ '; opacity:0.5; }
+
+  .outcome-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; margin:32px 0; }
+  .outcome-cell { background:var(--accent2); color:#f0f5ff; padding:24px 20px; }
+  .oc-num { font-family:'Playfair Display',serif; font-size:28px; font-weight:700; color:#7aaee0; }
+  .oc-label { font-size:10px; color:#aac; letter-spacing:0.08em; text-transform:uppercase; margin-top:4px; }
+
+  .lesson { background:#fff8f5; border:1px solid #f4c9b8; padding:24px 28px; margin:24px 0; border-radius:4px; }
+  .lesson-label { font-size:9px; letter-spacing:0.2em; text-transform:uppercase; color:var(--accent); margin-bottom:10px; }
+  .lesson p { margin:0; }
+
+  .footer { border-top:1px solid var(--rule); padding:24px 32px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+  .footer-note { font-size:10px; color:var(--muted); }
+  .footer-links { display:flex; gap:20px; }
+  .footer-links a { font-size:10px; color:var(--muted); text-decoration:none; text-transform:uppercase; letter-spacing:0.1em; }
+  .footer-links a:hover { color:var(--accent); }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a class="back" href="portfolio.html">← Portfolio</a>
+  <span class="topbar-tag">Case Study 02 · AI-Assisted Engineering</span>
+</div>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Case Study 02 — AI-Assisted Engineering · Kuvera by CRED</div>
+    <div class="hero-title">Shipping a 50-Template<br>Notification System<br>in One Day</div>
+    <div class="hero-metrics">
+      <div class="hm"><div class="hm-num">1 day</div><div class="hm-label">Delivery time</div></div>
+      <div class="hm"><div class="hm-num">50+</div><div class="hm-label">Templates standardised</div></div>
+      <div class="hm"><div class="hm-num">6×</div><div class="hm-label">Faster new integrations</div></div>
+      <div class="hm"><div class="hm-num">0</div><div class="hm-label">Production failures</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="body">
+
+  <h2>The Problem</h2>
+  <p>The platform needed a unified communication system — email and push notifications — covering over 50 different investor events: order placed, order completed, verification required, mandate approved, and dozens more. Each event had its own payload shape, its own template, and its own delivery channel.</p>
+  <p>The standard approach would have been to write each one manually: service class, payload builder, template, registration, tests. For 50+ events that is weeks of largely mechanical work. The question was whether AI could compress the mechanical part without compromising correctness — and whether I could design the system so that errors were caught automatically rather than discovered in production.</p>
+
+  <div class="callout">
+    <div class="callout-label">The constraint that mattered</div>
+    <p style="margin:0;font-size:13px;line-height:1.8;color:#2a3650">Notification failures in a financial platform are not minor UX issues. A duplicate notification can cause a user to panic-call support. A missing notification means an investor doesn't know their order failed. Correctness was non-negotiable, which meant AI had to be the accelerant, not the decision-maker.</p>
+  </div>
+
+  <h2>The Workflow I Designed</h2>
+
+  <div class="pipeline">
+    <div class="p-row">
+      <div class="p-stage">Step 1</div>
+      <div class="p-desc"><strong>System design first.</strong> I designed the full architecture — channel separation (email vs push), event registry, pipeline stages, idempotency approach — before AI wrote a line of code. AI stress-tested the design: "what are the failure modes? what edge cases does this miss?" This surfaced two gaps I hadn't considered.</div>
+    </div>
+    <div class="p-row">
+      <div class="p-stage">Step 2</div>
+      <div class="p-desc"><strong>AI generates scaffolding.</strong> With the architecture locked, AI generated the service skeleton for each event type: class structure, method signatures, logging calls, AppSetting registration. Each took seconds. I reviewed each one for domain correctness — does the payload shape match what the template needs? Is the idempotency key correct?</div>
+    </div>
+    <div class="p-row">
+      <div class="p-stage">Step 3</div>
+      <div class="p-desc"><strong>Eval harness catches structural errors.</strong> I built a shared test suite that runs automatically on every new event file. It checks: Is the event registered in the routing table? Does the builder override the base method (not silently return empty)? Is there an AppSetting entry? Does it handle empty collections without crashing? Structural errors are caught before any human sees the code.</div>
+    </div>
+    <div class="p-row">
+      <div class="p-stage">Step 4</div>
+      <div class="p-desc"><strong>Human reviews domain logic only.</strong> By the time code reaches review, structure is guaranteed. The reviewer focuses on: is this the right payload for this event? Does the idempotency key scope correctly to this business event? Is the error handling appropriate for this channel?</div>
+    </div>
+    <div class="p-row">
+      <div class="p-stage">Step 5</div>
+      <div class="p-desc"><strong>Knowledge base prevents future regressions.</strong> Every pattern decision, anti-pattern discovered, and correction made is written into a knowledge base the AI reads on the next task. Mistakes are made once, captured once, and never repeated.</div>
+    </div>
+  </div>
+
+  <h2>Where AI Acted vs Where I Stayed in the Loop</h2>
+
+  <div class="who-does-what">
+    <div class="wdw-cell wdw-ai">
+      <div class="wdw-label">AI handled</div>
+      <div class="wdw-item">Service class scaffolding</div>
+      <div class="wdw-item">Method signatures and logging</div>
+      <div class="wdw-item">Template structure generation</div>
+      <div class="wdw-item">Test stub generation (80%)</div>
+      <div class="wdw-item">PR description drafting</div>
+      <div class="wdw-item">Pattern stress-testing</div>
+    </div>
+    <div class="wdw-cell wdw-human">
+      <div class="wdw-label">I decided</div>
+      <div class="wdw-item">Architecture and channel design</div>
+      <div class="wdw-item">Idempotency strategy per event</div>
+      <div class="wdw-item">Payload correctness per event</div>
+      <div class="wdw-item">Error handling approach</div>
+      <div class="wdw-item">Eval harness design</div>
+      <div class="wdw-item">All compliance-touching logic</div>
+    </div>
+  </div>
+
+  <h2>The Broader Impact — Engineering Knowledge Base</h2>
+  <p>The same approach that delivered the notification system in one day became a permanent system. The knowledge base now covers every major integration pattern in the codebase. When a new engineer — or AI — needs to add a new event type, they start with a filled-in prompt that produces <strong>80% correct output on the first attempt</strong>. The eval harness catches structural mistakes automatically. Human review time focuses entirely on domain judgment.</p>
+  <p><strong>New integration time dropped from ~3 hours to ~30 minutes</strong> for any event type covered by the knowledge base.</p>
+
+  <h2>Outcomes</h2>
+  <div class="outcome-grid">
+    <div class="outcome-cell"><div class="oc-num">1 day</div><div class="oc-label">Full system delivery</div></div>
+    <div class="outcome-cell"><div class="oc-num">50+</div><div class="oc-label">Templates shipped</div></div>
+    <div class="outcome-cell"><div class="oc-num">0</div><div class="oc-label">Production failures</div></div>
+    <div class="outcome-cell"><div class="oc-num">6×</div><div class="oc-label">Faster integrations</div></div>
+    <div class="outcome-cell"><div class="oc-num">80%</div><div class="oc-label">AI first-pass accuracy</div></div>
+    <div class="outcome-cell"><div class="oc-num">Auto</div><div class="oc-label">Structural error detection</div></div>
+  </div>
+
+  <h2>What I Would Do Differently</h2>
+  <div class="lesson">
+    <div class="lesson-label">Lesson</div>
+    <p>The knowledge base works well for the patterns that exist today. The gap is that when a genuinely new pattern is needed — one we have not seen before — the AI's first attempt is less reliable and requires more back-and-forth. I am now building explicit pattern-exploration prompts: rather than asking AI to generate code, I first ask it to propose three architectural options and argue for each. Then I choose, and only then does generation happen. This produces better novel patterns and faster decisions.</p>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div class="footer-note">Amrit Raj · amritraj1015@gmail.com</div>
+  <div class="footer-links">
+    <a href="case-onboarding.html">← Previous</a>
+    <a href="case-systems.html">Next case →</a>
+  </div>
+</div>
+
+</body>
+</html>

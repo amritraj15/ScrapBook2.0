@@ -113,14 +113,24 @@ function animations() {
  *  =======================================*/
 
 function sliding() {
-    $('.scrollTo, #navigation a').click(function (event) {
-	event.preventDefault();
-	var full_url = this.href;
-	var parts = full_url.split("#");
-	var trgt = parts[1];
-
-	$('body').scrollTo($('#' + trgt), 800, {offset: -80});
-
+    // Smooth scroll for all anchor nav links
+    $('#navbar a, .scrollTo').each(function() {
+        var href = $(this).attr('href');
+        if (href && href.indexOf('#') === 0 && href.length > 1) {
+            $(this).on('click', function(e) {
+                e.preventDefault();
+                var target = $(this).attr('href');
+                var $target = $(target);
+                if ($target.length) {
+                    $('html, body').animate({
+                        scrollTop: $target.offset().top - 70
+                    }, 800);
+                    $('#navbar li').removeClass('active');
+                    $(this).closest('li').addClass('active');
+                    $('.navbar-collapse').collapse('hide');
+                }
+            });
+        }
     });
 }
 
@@ -345,7 +355,7 @@ function fullScreenContainer() {
  *  =======================================*/
 
 function map() {
-
+    if ($('#map').length === 0) return;
     var styles = [{"featureType": "landscape", "stylers": [{"saturation": -100}, {"lightness": 65}, {"visibility": "on"}]}, {"featureType": "poi", "stylers": [{"saturation": -100}, {"lightness": 51}, {"visibility": "simplified"}]}, {"featureType": "road.highway", "stylers": [{"saturation": -100}, {"visibility": "simplified"}]}, {"featureType": "road.arterial", "stylers": [{"saturation": -100}, {"lightness": 30}, {"visibility": "on"}]}, {"featureType": "road.local", "stylers": [{"saturation": -100}, {"lightness": 40}, {"visibility": "on"}]}, {"featureType": "transit", "stylers": [{"saturation": -100}, {"visibility": "simplified"}]}, {"featureType": "administrative.province", "stylers": [{"visibility": "off"}]}, {"featureType": "water", "elementType": "labels", "stylers": [{"visibility": "on"}, {"lightness": -25}, {"saturation": -100}]}, {"featureType": "water", "elementType": "geometry", "stylers": [{"hue": "#ffff00"}, {"lightness": -25}, {"saturation": -97}]}];
     map = new GMaps({
 	el: '#map',
@@ -389,11 +399,9 @@ function utils() {
     $('[data-toggle="tooltip"]').tooltip();
 
     /* external links in new window*/
-
     $('.external').on('click', function (e) {
-
-	e.preventDefault();
-	window.open($(this).attr("href"));
+        e.preventDefault();
+        window.open($(this).attr('href'), '_blank');
     });
     /* animated scrolling */
 

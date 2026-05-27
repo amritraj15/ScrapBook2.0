@@ -20,13 +20,13 @@ if (isset($_POST['name'])&&isset($_POST['email'])&&isset($_POST['message']))
 		$mail->isSMTP();                                  
 		$mail->Host = 'smtp.gmail.com';
 		$mail->SMTPAuth = true;              
-		$mail->Username = 'rajamrit1510@gmail.com';
-		$mail->Password = 'ASDF1234';
+		$mail->Username = 'rajamrit15101@gmail.com';
+		$mail->Password = 'hjeuxepkirgmspvg';
 		$mail->SMTPSecure = 'tls';                 
 		$mail->Port = 587;          
 
 		$mail->setFrom($email, $name);
-		$mail->addAddress('amritraj1510@gmail.com', 'Amrit Raj');
+		$mail->addAddress('rajamrit15101@gmail.com', 'Amrit Raj');
 		$mail->isHTML(true); 
 
 		$mail->Subject = "Contact feedback for amritraj.azurewebsites.in by $name ($email)";

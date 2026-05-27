@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case Study: Investor Onboarding — Amrit Raj</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0f12; --paper: #f5f2ed; --accent: #c8460a;
+    --accent2: #1a3a5c; --muted: #8a8278; --rule: #d8d3cc;
+    --success: #1a6b3a;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--paper); color:var(--ink); font-family:'DM Mono',monospace; }
+
+  .topbar { border-bottom:1px solid var(--rule); padding:16px 32px; display:flex; justify-content:space-between; align-items:center; }
+  .back { font-size:11px; color:var(--muted); text-decoration:none; letter-spacing:0.1em; text-transform:uppercase; }
+  .back:hover { color:var(--accent); }
+  .topbar-tag { font-size:10px; color:var(--muted); letter-spacing:0.15em; text-transform:uppercase; }
+
+  .hero { background:var(--ink); color:var(--paper); padding:80px 32px; }
+  .hero-inner { max-width:860px; margin:0 auto; }
+  .hero-tag { font-size:10px; letter-spacing:0.25em; text-transform:uppercase; color:var(--accent); margin-bottom:20px; }
+  .hero-title { font-family:'Playfair Display',serif; font-size:clamp(28px,5vw,54px); font-weight:900; line-height:1.05; letter-spacing:-0.02em; margin-bottom:28px; }
+  .hero-metrics { display:flex; gap:48px; flex-wrap:wrap; }
+  .hm { }
+  .hm-num { font-family:'Playfair Display',serif; font-size:36px; font-weight:700; color:var(--accent); }
+  .hm-label { font-size:10px; color:#aaa; letter-spacing:0.1em; text-transform:uppercase; margin-top:2px; }
+
+  .body { max-width:860px; margin:0 auto; padding:64px 32px 120px; }
+
+  h2 { font-family:'Playfair Display',serif; font-size:22px; font-weight:700; margin:48px 0 16px; border-bottom:1px solid var(--rule); padding-bottom:10px; }
+  h2:first-child { margin-top:0; }
+  p { font-size:13px; line-height:1.9; color:#3a3630; margin-bottom:14px; }
+  strong { color:var(--ink); font-weight:500; }
+
+  .problem-box {
+    border-left:3px solid var(--accent); padding:20px 24px;
+    background:#fff8f5; margin:24px 0; border-radius:0 4px 4px 0;
+  }
+  .problem-box-label { font-size:9px; letter-spacing:0.2em; text-transform:uppercase; color:var(--accent); margin-bottom:8px; }
+  .problem-box p { margin:0; }
+
+  .decision { background:var(--ink); color:var(--paper); padding:28px 32px; margin:32px 0; border-radius:4px; }
+  .decision-label { font-size:9px; letter-spacing:0.2em; text-transform:uppercase; color:var(--accent); margin-bottom:10px; }
+  .decision p { color:#ccc; margin:0; font-size:13px; line-height:1.8; }
+
+  .diagram {
+    background:#fff; border:1px solid var(--rule); border-radius:4px;
+    padding:32px; margin:32px 0; font-size:12px;
+  }
+  .diagram-label { font-size:9px; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); margin-bottom:20px; }
+  .flow { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+  .fbox { padding:8px 14px; border-radius:3px; font-size:11px; white-space:nowrap; }
+  .fb-step  { background:#f0f0f0; color:var(--ink); border:1px solid var(--rule); }
+  .fb-gate  { background:#fff3ee; color:var(--accent); border:1px solid #f4c9b8; font-weight:500; }
+  .fb-async { background:#eef4ff; color:var(--accent2); border:1px solid #bdd0ed; }
+  .fa { color:var(--muted); }
+
+  .outcome-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; margin:32px 0; }
+  @media(max-width:500px){ .outcome-grid{ grid-template-columns:1fr 1fr; } }
+  .outcome-cell { background:var(--ink); color:var(--paper); padding:24px 20px; }
+  .oc-num { font-family:'Playfair Display',serif; font-size:28px; font-weight:700; color:var(--accent); }
+  .oc-label { font-size:10px; color:#aaa; letter-spacing:0.08em; text-transform:uppercase; margin-top:4px; }
+
+  .hitl-box {
+    border:1px solid var(--rule); padding:24px 28px; background:#f9f9f7; margin:32px 0;
+  }
+  .hitl-label { font-size:9px; letter-spacing:0.2em; text-transform:uppercase; color:var(--accent2); margin-bottom:12px; }
+  .hitl-row { display:flex; gap:12px; align-items:flex-start; margin-bottom:8px; font-size:12px; line-height:1.7; color:#444; }
+  .hitl-icon { flex-shrink:0; }
+
+  .footer { border-top:1px solid var(--rule); padding:24px 32px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+  .footer-note { font-size:10px; color:var(--muted); }
+  .footer-links { display:flex; gap:20px; }
+  .footer-links a { font-size:10px; color:var(--muted); text-decoration:none; text-transform:uppercase; letter-spacing:0.1em; }
+  .footer-links a:hover { color:var(--accent); }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a class="back" href="portfolio.html">← Portfolio</a>
+  <span class="topbar-tag">Case Study 01 · Identity & Compliance</span>
+</div>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Case Study 01 — Identity & Compliance · Kuvera by CRED</div>
+    <div class="hero-title">Rebuilding Investor<br>Onboarding from<br>the Ground Up</div>
+    <div class="hero-metrics">
+      <div class="hm"><div class="hm-num">75%</div><div class="hm-label">Faster sign-up</div></div>
+      <div class="hm"><div class="hm-num">2.4M</div><div class="hm-label">Users on new system</div></div>
+      <div class="hm"><div class="hm-num">95%</div><div class="hm-label">Auto-verified, no human touch</div></div>
+      <div class="hm"><div class="hm-num">48h→1h</div><div class="hm-label">Compliance processing</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="body">
+
+  <h2>The Problem</h2>
+  <p>India's mutual fund regulations require investors to verify their identity before placing any order. The existing system processed this sequentially: collect details, queue to a batch job, wait for three government systems to respond, manually review failures. The average investor waited <strong>15 to 20 minutes</strong> to reach their first investment screen — and that was if nothing went wrong.</p>
+
+  <div class="problem-box">
+    <div class="problem-box-label">The real constraint</div>
+    <p>Every regulatory checkpoint — PAN validation, address proof, video verification, digital signature — was mandatory and non-negotiable. The goal was not to remove any step. It was to make all of them invisible to the investor.</p>
+  </div>
+
+  <p>A further complication: the system served three very different user types (first-time investors, already-KYC-registered users, and joint account holders) and had to adapt its requirements for each — including NRI vs resident rules, and what to do when a third-party vendor was down.</p>
+
+  <h2>The Architecture Decision</h2>
+
+  <div class="decision">
+    <div class="decision-label">Key design choice</div>
+    <p>Replace a linear, sequential flow with a configurable state machine where each step is independently evaluated. Page sequence, required fields, and vendor selection are driven by runtime configuration — not hardcoded logic — so they can change without a code deployment. Vendor calls fire asynchronously in the background; the user never waits on a government API response.</p>
+  </div>
+
+  <div class="diagram">
+    <div class="diagram-label">System flow — MF onboarding (default path)</div>
+    <div class="flow">
+      <span class="fbox fb-step">PAN + DOB entry</span><span class="fa">→</span>
+      <span class="fbox fb-async">NSDL check (async)</span><span class="fa">→</span>
+      <span class="fbox fb-step">Bank details</span><span class="fa">→</span>
+      <span class="fbox fb-async">Penny drop (async)</span><span class="fa">→</span>
+      <span class="fbox fb-step">Personal details</span><span class="fa">→</span>
+      <span class="fbox fb-async">Aadhaar fetch (async)</span><span class="fa">→</span>
+      <span class="fbox fb-step">Nominee</span><span class="fa">→</span>
+      <span class="fbox fb-gate">Video KYC ✓</span><span class="fa">→</span>
+      <span class="fbox fb-gate">Digital signature ✓</span><span class="fa">→</span>
+      <span class="fbox fb-step" style="background:#e8f5ee;color:#1a6b3a;border-color:#aadbbe">Investor ready</span>
+    </div>
+    <div style="margin-top:16px;font-size:10px;color:var(--muted)">
+      Blue = async background call (user continues) &nbsp;·&nbsp; Orange = compliance gate (human-reviewed) &nbsp;·&nbsp; All steps configurable per user type
+    </div>
+  </div>
+
+  <h2>How HITL Was Designed In — Not Bolted On</h2>
+
+  <div class="hitl-box">
+    <div class="hitl-label">Human-in-the-loop decisions</div>
+    <div class="hitl-row"><span class="hitl-icon">⛔</span><span><strong>PAN validation mismatch</strong> — if the investor's name doesn't match government records within a tolerance threshold, the case goes to manual review. No automated approval.</span></div>
+    <div class="hitl-row"><span class="hitl-icon">⛔</span><span><strong>Video KYC on-hold</strong> — selfie or video captured but quality flagged. Routed to ops team, not auto-approved.</span></div>
+    <div class="hitl-row"><span class="hitl-icon">⛔</span><span><strong>Document verification failure</strong> — Aadhaar address doesn't match form entry. Manual review queue, investor notified.</span></div>
+    <div class="hitl-row"><span class="hitl-icon">✅</span><span><strong>Everything else is automated</strong> — NSDL check, CKYC registry lookup, bank ownership verification, KRA data download. These have deterministic pass/fail criteria and need no human judgment.</span></div>
+  </div>
+
+  <h2>What Vendor Resilience Looked Like</h2>
+  <p>The Aadhaar document fetch service (Digilocker) has planned and unplanned outages. When I built the flow, I added a fallback path in configuration: if the service is down, the system switches to a manual document upload path automatically — the investor uploads a photo of their PAN and Aadhaar instead. No engineer needed to intervene. The fallback is toggled in configuration and tested monthly.</p>
+  <p>Each of the five external verification services has an independent circuit breaker. One going down does not slow or block any other step in the flow.</p>
+
+  <h2>Outcomes</h2>
+  <div class="outcome-grid">
+    <div class="outcome-cell"><div class="oc-num">75%</div><div class="oc-label">Reduction in sign-up time</div></div>
+    <div class="outcome-cell"><div class="oc-num">2.4M+</div><div class="oc-label">Users on new system</div></div>
+    <div class="outcome-cell"><div class="oc-num">95%</div><div class="oc-label">Auto-verified</div></div>
+    <div class="outcome-cell"><div class="oc-num">48h→1h</div><div class="oc-label">Compliance processing time</div></div>
+    <div class="outcome-cell"><div class="oc-num">0</div><div class="oc-label">Code deploys to change flow config</div></div>
+    <div class="outcome-cell"><div class="oc-num">5</div><div class="oc-label">Vendors, independently resilient</div></div>
+  </div>
+
+  <h2>What I Would Do Differently</h2>
+  <p>The configuration schema (which determines page sequence and required fields) is stored as a key-value entry in the database. It works, but changes are not versioned — if someone updates the config and it breaks a flow, there is no rollback. I would add a schema validator that runs in CI, a staging dry-run on every config change, and version history so any change can be reverted in under a minute.</p>
+
+</div>
+
+<div class="footer">
+  <div class="footer-note">Amrit Raj · amritraj1015@gmail.com</div>
+  <div class="footer-links">
+    <a href="portfolio.html">Portfolio</a>
+    <a href="case-comms.html">Next case →</a>
+  </div>
+</div>
+
+</body>
+</html>

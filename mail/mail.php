@@ -32,7 +32,7 @@ $sendResult = $client->sendEmailWithTemplate(
   "name" => $name,
   "sender_name" => "Amrit Raj",
   "product_address_line1" => "amritraj@acm.org",
-  "product_address_line2" => "amritraj1510@gmail.com",
+  "product_address_line2" => "rajamrit15101@gmail.com",
   "action_url" => "action_url_Value",
   "username" => $name,
 ]);
@@ -40,7 +40,7 @@ $sendResult = $client->sendEmailWithTemplate(
 // Make a request
 $sendResult = $client->sendEmailWithTemplate(
   "amritraj@acm.org",
-  "amritraj1510@gmail.com", 
+  "rajamrit15101@gmail.com", 
   603702,
   [
   "product_name" => "amritraj.azurewebsites.com",
@@ -52,7 +52,7 @@ $sendResult = $client->sendEmailWithTemplate(
   "username" => "username_Value",
   "sender_name" => $name,
   "product_address_line1" => "amritraj@acm.org",
-  "product_address_line2" => "amritraj1510@gmail.com",
+  "product_address_line2" => "rajamrit15101@gmail.com",
 ]);
 
 return true;
